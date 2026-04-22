@@ -49,6 +49,27 @@ pip install -e ".[plotting]"
 pip install -e ".[training]"
 ```
 
+
+## Deploy (produção / inferência)
+
+### 1. Pré-requisitos
+- Docker 24+
+- acesso a GPU opcional (CPU é suportado para inferência leve)
+
+### 2. Build da imagem
+```bash
+docker build -t tribev2:latest .
+```
+
+### 3. Smoke test da imagem
+```bash
+docker run --rm tribev2:latest
+```
+
+### 4. Filosofia de execução segura
+Antes de alterações estruturais, consulte `CLAUDE.MD`.
+O fluxo obrigatório é: **documentar domínio -> escrever testes -> implementar -> validar em ambiente isolado (container)**.
+
 ## Training a model from scratch
 
 ### 1. Set environment variables
